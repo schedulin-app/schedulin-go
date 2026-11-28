@@ -925,7 +925,8 @@ type PostCreate struct {
 	SocialAccountID string                 `json:"socialAccountId" url:"socialAccountId"`
 	Media           []*PostCreateMediaItem `json:"media,omitempty" url:"media,omitempty"`
 	// Cover image for the post's first video (an image URL or stored library image), used when that video has no `media[].thumbnail_url`. Honoured by YouTube (custom thumbnail) and Instagram (Reel cover). TikTok can't take a cover image through its API (the post publishes with a warning); use `media[].thumbnail_timestamp_ms` to pick a frame instead.
-	Thumbnail             *PostCreateThumbnail   `json:"thumbnail,omitempty" url:"thumbnail,omitempty"`
+	Thumbnail *PostCreateThumbnail `json:"thumbnail,omitempty" url:"thumbnail,omitempty"`
+	// Platform-specific settings (see GET /v0/platforms). The caption is the top-level `caption`: `platformConfiguration.caption` is rejected (400).
 	PlatformConfiguration map[string]any         `json:"platformConfiguration,omitempty" url:"platformConfiguration,omitempty"`
 	TagIDs                []string               `json:"tagIds,omitempty" url:"tagIds,omitempty"`
 	Action                *PostCreateAction      `json:"action,omitempty" url:"action,omitempty"`
