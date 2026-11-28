@@ -999,29 +999,35 @@ func (p PostApprovalStatus) Ptr() *PostApprovalStatus {
 }
 
 var (
-	postMediaFieldID           = big.NewInt(1 << 0)
-	postMediaFieldURL          = big.NewInt(1 << 1)
-	postMediaFieldName         = big.NewInt(1 << 2)
-	postMediaFieldMimeType     = big.NewInt(1 << 3)
-	postMediaFieldWidth        = big.NewInt(1 << 4)
-	postMediaFieldHeight       = big.NewInt(1 << 5)
-	postMediaFieldDuration     = big.NewInt(1 << 6)
-	postMediaFieldSize         = big.NewInt(1 << 7)
-	postMediaFieldAlt          = big.NewInt(1 << 8)
-	postMediaFieldThumbnailURL = big.NewInt(1 << 9)
-	postMediaFieldTags         = big.NewInt(1 << 10)
-	postMediaFieldCreatedAt    = big.NewInt(1 << 11)
-	postMediaFieldUpdatedAt    = big.NewInt(1 << 12)
+	postMediaFieldID                   = big.NewInt(1 << 0)
+	postMediaFieldURL                  = big.NewInt(1 << 1)
+	postMediaFieldName                 = big.NewInt(1 << 2)
+	postMediaFieldMimeType             = big.NewInt(1 << 3)
+	postMediaFieldWidth                = big.NewInt(1 << 4)
+	postMediaFieldHeight               = big.NewInt(1 << 5)
+	postMediaFieldDuration             = big.NewInt(1 << 6)
+	postMediaFieldSize                 = big.NewInt(1 << 7)
+	postMediaFieldAlt                  = big.NewInt(1 << 8)
+	postMediaFieldThumbnailURL         = big.NewInt(1 << 9)
+	postMediaFieldTags                 = big.NewInt(1 << 10)
+	postMediaFieldCreatedAt            = big.NewInt(1 << 11)
+	postMediaFieldUpdatedAt            = big.NewInt(1 << 12)
+	postMediaFieldCaption              = big.NewInt(1 << 13)
+	postMediaFieldThumbnail            = big.NewInt(1 << 14)
+	postMediaFieldThumbnailTimestampMs = big.NewInt(1 << 15)
 )
 
 // postMediaNullableFields maps the wire names of PostMedia's nullable fields (required or optional) to their field bits.
 var postMediaNullableFields = map[string]*big.Int{
-	"width":        postMediaFieldWidth,
-	"height":       postMediaFieldHeight,
-	"duration":     postMediaFieldDuration,
-	"size":         postMediaFieldSize,
-	"alt":          postMediaFieldAlt,
-	"thumbnailUrl": postMediaFieldThumbnailURL,
+	"width":                postMediaFieldWidth,
+	"height":               postMediaFieldHeight,
+	"duration":             postMediaFieldDuration,
+	"size":                 postMediaFieldSize,
+	"alt":                  postMediaFieldAlt,
+	"thumbnailUrl":         postMediaFieldThumbnailURL,
+	"caption":              postMediaFieldCaption,
+	"thumbnail":            postMediaFieldThumbnail,
+	"thumbnailTimestampMs": postMediaFieldThumbnailTimestampMs,
 }
 
 type PostMedia struct {
@@ -1038,6 +1044,12 @@ type PostMedia struct {
 	Tags         []*PostMediaTagsItem `json:"tags,omitempty" url:"tags,omitempty"`
 	CreatedAt    time.Time            `json:"createdAt" url:"createdAt"`
 	UpdatedAt    time.Time            `json:"updatedAt" url:"updatedAt"`
+	// This photo's own caption in this post (Facebook photos, Pinterest carousel slides, Reddit gallery images); null when none.
+	Caption *string `json:"caption,omitempty" url:"caption,omitempty"`
+	// This video's own cover image in this post (set with `media[].thumbnail_url`): a library image with a ready-to-fetch `url`. null when none; the post-level `thumbnail` is then the first video's cover.
+	Thumbnail *PostMediaThumbnail `json:"thumbnail,omitempty" url:"thumbnail,omitempty"`
+	// The frame used as this video's cover, in ms from the start (set with `media[].thumbnail_timestamp_ms`); null when none.
+	ThumbnailTimestampMs *int `json:"thumbnailTimestampMs,omitempty" url:"thumbnailTimestampMs,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1135,6 +1147,27 @@ func (p *PostMedia) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return p.UpdatedAt
+}
+
+func (p *PostMedia) GetCaption() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Caption
+}
+
+func (p *PostMedia) GetThumbnail() *PostMediaThumbnail {
+	if p == nil {
+		return nil
+	}
+	return p.Thumbnail
+}
+
+func (p *PostMedia) GetThumbnailTimestampMs() *int {
+	if p == nil {
+		return nil
+	}
+	return p.ThumbnailTimestampMs
 }
 
 func (p *PostMedia) GetExtraProperties() map[string]interface{} {
@@ -1242,6 +1275,27 @@ func (p *PostMedia) SetCreatedAt(createdAt time.Time) {
 func (p *PostMedia) SetUpdatedAt(updatedAt time.Time) {
 	p.UpdatedAt = updatedAt
 	p.require(postMediaFieldUpdatedAt)
+}
+
+// SetCaption sets the Caption field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostMedia) SetCaption(caption *string) {
+	p.Caption = caption
+	p.require(postMediaFieldCaption)
+}
+
+// SetThumbnail sets the Thumbnail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostMedia) SetThumbnail(thumbnail *PostMediaThumbnail) {
+	p.Thumbnail = thumbnail
+	p.require(postMediaFieldThumbnail)
+}
+
+// SetThumbnailTimestampMs sets the ThumbnailTimestampMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostMedia) SetThumbnailTimestampMs(thumbnailTimestampMs *int) {
+	p.ThumbnailTimestampMs = thumbnailTimestampMs
+	p.require(postMediaFieldThumbnailTimestampMs)
 }
 
 func (p *PostMedia) UnmarshalJSON(data []byte) error {
@@ -1593,6 +1647,136 @@ func (p PostMediaTagsItemType) Ptr() *PostMediaTagsItemType {
 }
 
 var (
+	postMediaThumbnailFieldID           = big.NewInt(1 << 0)
+	postMediaThumbnailFieldURL          = big.NewInt(1 << 1)
+	postMediaThumbnailFieldThumbnailURL = big.NewInt(1 << 2)
+)
+
+// postMediaThumbnailNullableFields maps the wire names of PostMediaThumbnail's nullable fields (required or optional) to their field bits.
+var postMediaThumbnailNullableFields = map[string]*big.Int{
+	"thumbnailUrl": postMediaThumbnailFieldThumbnailURL,
+}
+
+type PostMediaThumbnail struct {
+	ID           string  `json:"id" url:"id"`
+	URL          string  `json:"url" url:"url"`
+	ThumbnailURL *string `json:"thumbnailUrl,omitempty" url:"thumbnailUrl,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PostMediaThumbnail) GetID() string {
+	if p == nil {
+		return ""
+	}
+	return p.ID
+}
+
+func (p *PostMediaThumbnail) GetURL() string {
+	if p == nil {
+		return ""
+	}
+	return p.URL
+}
+
+func (p *PostMediaThumbnail) GetThumbnailURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ThumbnailURL
+}
+
+func (p *PostMediaThumbnail) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PostMediaThumbnail) require(field *big.Int) {
+	next := new(big.Int)
+	if p.explicitFields != nil {
+		next.Set(p.explicitFields)
+	}
+	next.Or(next, field)
+	p.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostMediaThumbnail) SetID(id string) {
+	p.ID = id
+	p.require(postMediaThumbnailFieldID)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostMediaThumbnail) SetURL(url string) {
+	p.URL = url
+	p.require(postMediaThumbnailFieldURL)
+}
+
+// SetThumbnailURL sets the ThumbnailURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostMediaThumbnail) SetThumbnailURL(thumbnailURL *string) {
+	p.ThumbnailURL = thumbnailURL
+	p.require(postMediaThumbnailFieldThumbnailURL)
+}
+
+func (p *PostMediaThumbnail) UnmarshalJSON(data []byte) error {
+	type unmarshaler PostMediaThumbnail
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PostMediaThumbnail(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, postMediaThumbnailNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		p.require(presentFields)
+	}
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PostMediaThumbnail) MarshalJSON() ([]byte, error) {
+	type embed PostMediaThumbnail
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PostMediaThumbnail) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
 	postThreadPartFieldCaption = big.NewInt(1 << 0)
 	postThreadPartFieldMedia   = big.NewInt(1 << 1)
 )
@@ -1719,6 +1903,7 @@ var (
 	postWithRelationsFieldThumbnail             = big.NewInt(1 << 21)
 	postWithRelationsFieldTags                  = big.NewInt(1 << 22)
 	postWithRelationsFieldParts                 = big.NewInt(1 << 23)
+	postWithRelationsFieldWarnings              = big.NewInt(1 << 24)
 )
 
 // postWithRelationsNullableFields maps the wire names of PostWithRelations's nullable fields (required or optional) to their field bits.
@@ -1763,6 +1948,8 @@ type PostWithRelations struct {
 	Thumbnail             *PostMedia         `json:"thumbnail,omitempty" url:"thumbnail,omitempty"`
 	Tags                  []*Tag             `json:"tags" url:"tags"`
 	Parts                 []*PostThreadPart  `json:"parts" url:"parts"`
+	// Non-fatal issues from publishing (e.g. a cover the platform rejected, a first comment that failed); empty when none.
+	Warnings []string `json:"warnings" url:"warnings"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1937,6 +2124,13 @@ func (p *PostWithRelations) GetParts() []*PostThreadPart {
 		return nil
 	}
 	return p.Parts
+}
+
+func (p *PostWithRelations) GetWarnings() []string {
+	if p == nil {
+		return nil
+	}
+	return p.Warnings
 }
 
 func (p *PostWithRelations) GetExtraProperties() map[string]interface{} {
@@ -2121,6 +2315,13 @@ func (p *PostWithRelations) SetTags(tags []*Tag) {
 func (p *PostWithRelations) SetParts(parts []*PostThreadPart) {
 	p.Parts = parts
 	p.require(postWithRelationsFieldParts)
+}
+
+// SetWarnings sets the Warnings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PostWithRelations) SetWarnings(warnings []string) {
+	p.Warnings = warnings
+	p.require(postWithRelationsFieldWarnings)
 }
 
 func (p *PostWithRelations) UnmarshalJSON(data []byte) error {
