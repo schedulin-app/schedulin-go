@@ -2384,9 +2384,41 @@
         }
       },
       "postServeActions": []
+    },
+    {
+      "id": "970ccbc5-8265-4316-868a-091b44ccabbe",
+      "name": "List post analytics snapshots - default",
+      "request": {
+        "urlPathTemplate": "/v0/analytics/snapshots",
+        "method": "GET",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"postId\": \"postId\",\n      \"socialAccountId\": \"socialAccountId\",\n      \"platform\": \"platform\",\n      \"collectedAt\": \"2024-01-15T09:30:00Z\",\n      \"metrics\": {\n        \"key\": \"value\"\n      }\n    }\n  ],\n  \"nextCursor\": \"nextCursor\",\n  \"hasMore\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "970ccbc5-8265-4316-868a-091b44ccabbe",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
     }
   ],
   "meta": {
-    "total": 69
+    "total": 70
   }
 }

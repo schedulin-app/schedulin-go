@@ -119,6 +119,69 @@ func (p *PlatformBreakdownAnalyticsRequest) SetSocialAccountIDs(socialAccountIDs
 }
 
 var (
+	snapshotsAnalyticsRequestFieldCollectedAfter   = big.NewInt(1 << 0)
+	snapshotsAnalyticsRequestFieldCursor           = big.NewInt(1 << 1)
+	snapshotsAnalyticsRequestFieldLimit            = big.NewInt(1 << 2)
+	snapshotsAnalyticsRequestFieldPlatforms        = big.NewInt(1 << 3)
+	snapshotsAnalyticsRequestFieldSocialAccountIDs = big.NewInt(1 << 4)
+)
+
+type SnapshotsAnalyticsRequest struct {
+	CollectedAfter   *string                                   `json:"-" url:"collectedAfter,omitempty"`
+	Cursor           *string                                   `json:"-" url:"cursor,omitempty"`
+	Limit            *int                                      `json:"-" url:"limit,omitempty"`
+	Platforms        []*SnapshotsAnalyticsRequestPlatformsItem `json:"-" url:"platforms,omitempty"`
+	SocialAccountIDs []*string                                 `json:"-" url:"socialAccountIds,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SnapshotsAnalyticsRequest) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetCollectedAfter sets the CollectedAfter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsRequest) SetCollectedAfter(collectedAfter *string) {
+	s.CollectedAfter = collectedAfter
+	s.require(snapshotsAnalyticsRequestFieldCollectedAfter)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsRequest) SetCursor(cursor *string) {
+	s.Cursor = cursor
+	s.require(snapshotsAnalyticsRequestFieldCursor)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsRequest) SetLimit(limit *int) {
+	s.Limit = limit
+	s.require(snapshotsAnalyticsRequestFieldLimit)
+}
+
+// SetPlatforms sets the Platforms field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsRequest) SetPlatforms(platforms []*SnapshotsAnalyticsRequestPlatformsItem) {
+	s.Platforms = platforms
+	s.require(snapshotsAnalyticsRequestFieldPlatforms)
+}
+
+// SetSocialAccountIDs sets the SocialAccountIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsRequest) SetSocialAccountIDs(socialAccountIDs []*string) {
+	s.SocialAccountIDs = socialAccountIDs
+	s.require(snapshotsAnalyticsRequestFieldSocialAccountIDs)
+}
+
+var (
 	topPostsAnalyticsRequestFieldFrom             = big.NewInt(1 << 0)
 	topPostsAnalyticsRequestFieldTo               = big.NewInt(1 << 1)
 	topPostsAnalyticsRequestFieldPlatforms        = big.NewInt(1 << 2)
@@ -1054,6 +1117,373 @@ func (p *PlatformBreakdownAnalyticsResponsePlatformsItem) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+type SnapshotsAnalyticsRequestPlatformsItem string
+
+const (
+	SnapshotsAnalyticsRequestPlatformsItemBluesky               SnapshotsAnalyticsRequestPlatformsItem = "bluesky"
+	SnapshotsAnalyticsRequestPlatformsItemFacebook              SnapshotsAnalyticsRequestPlatformsItem = "facebook"
+	SnapshotsAnalyticsRequestPlatformsItemGoogleBusinessProfile SnapshotsAnalyticsRequestPlatformsItem = "google_business_profile"
+	SnapshotsAnalyticsRequestPlatformsItemInstagram             SnapshotsAnalyticsRequestPlatformsItem = "instagram"
+	SnapshotsAnalyticsRequestPlatformsItemLinkedin              SnapshotsAnalyticsRequestPlatformsItem = "linkedin"
+	SnapshotsAnalyticsRequestPlatformsItemPinterest             SnapshotsAnalyticsRequestPlatformsItem = "pinterest"
+	SnapshotsAnalyticsRequestPlatformsItemReddit                SnapshotsAnalyticsRequestPlatformsItem = "reddit"
+	SnapshotsAnalyticsRequestPlatformsItemThreads               SnapshotsAnalyticsRequestPlatformsItem = "threads"
+	SnapshotsAnalyticsRequestPlatformsItemTiktok                SnapshotsAnalyticsRequestPlatformsItem = "tiktok"
+	SnapshotsAnalyticsRequestPlatformsItemTwitter               SnapshotsAnalyticsRequestPlatformsItem = "twitter"
+	SnapshotsAnalyticsRequestPlatformsItemYoutube               SnapshotsAnalyticsRequestPlatformsItem = "youtube"
+)
+
+func NewSnapshotsAnalyticsRequestPlatformsItemFromString(s string) (SnapshotsAnalyticsRequestPlatformsItem, error) {
+	switch s {
+	case "bluesky":
+		return SnapshotsAnalyticsRequestPlatformsItemBluesky, nil
+	case "facebook":
+		return SnapshotsAnalyticsRequestPlatformsItemFacebook, nil
+	case "google_business_profile":
+		return SnapshotsAnalyticsRequestPlatformsItemGoogleBusinessProfile, nil
+	case "instagram":
+		return SnapshotsAnalyticsRequestPlatformsItemInstagram, nil
+	case "linkedin":
+		return SnapshotsAnalyticsRequestPlatformsItemLinkedin, nil
+	case "pinterest":
+		return SnapshotsAnalyticsRequestPlatformsItemPinterest, nil
+	case "reddit":
+		return SnapshotsAnalyticsRequestPlatformsItemReddit, nil
+	case "threads":
+		return SnapshotsAnalyticsRequestPlatformsItemThreads, nil
+	case "tiktok":
+		return SnapshotsAnalyticsRequestPlatformsItemTiktok, nil
+	case "twitter":
+		return SnapshotsAnalyticsRequestPlatformsItemTwitter, nil
+	case "youtube":
+		return SnapshotsAnalyticsRequestPlatformsItemYoutube, nil
+	}
+	var t SnapshotsAnalyticsRequestPlatformsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SnapshotsAnalyticsRequestPlatformsItem) Ptr() *SnapshotsAnalyticsRequestPlatformsItem {
+	return &s
+}
+
+var (
+	snapshotsAnalyticsResponseFieldData       = big.NewInt(1 << 0)
+	snapshotsAnalyticsResponseFieldNextCursor = big.NewInt(1 << 1)
+	snapshotsAnalyticsResponseFieldHasMore    = big.NewInt(1 << 2)
+)
+
+// snapshotsAnalyticsResponseNullableFields maps the wire names of SnapshotsAnalyticsResponse's nullable fields (required or optional) to their field bits.
+var snapshotsAnalyticsResponseNullableFields = map[string]*big.Int{
+	"nextCursor": snapshotsAnalyticsResponseFieldNextCursor,
+}
+
+type SnapshotsAnalyticsResponse struct {
+	Data []*SnapshotsAnalyticsResponseDataItem `json:"data" url:"data"`
+	// Pass as `cursor` to get the snapshots after this page. Save it between syncs: calling again later with it returns only snapshots collected since. Null only when nothing has been returned yet.
+	NextCursor *string `json:"nextCursor,omitempty" url:"nextCursor,omitempty"`
+	// True when more snapshots are ready now; keep paging
+	HasMore bool `json:"hasMore" url:"hasMore"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SnapshotsAnalyticsResponse) GetData() []*SnapshotsAnalyticsResponseDataItem {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SnapshotsAnalyticsResponse) GetNextCursor() *string {
+	if s == nil {
+		return nil
+	}
+	return s.NextCursor
+}
+
+func (s *SnapshotsAnalyticsResponse) GetHasMore() bool {
+	if s == nil {
+		return false
+	}
+	return s.HasMore
+}
+
+func (s *SnapshotsAnalyticsResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SnapshotsAnalyticsResponse) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponse) SetData(data []*SnapshotsAnalyticsResponseDataItem) {
+	s.Data = data
+	s.require(snapshotsAnalyticsResponseFieldData)
+}
+
+// SetNextCursor sets the NextCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponse) SetNextCursor(nextCursor *string) {
+	s.NextCursor = nextCursor
+	s.require(snapshotsAnalyticsResponseFieldNextCursor)
+}
+
+// SetHasMore sets the HasMore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponse) SetHasMore(hasMore bool) {
+	s.HasMore = hasMore
+	s.require(snapshotsAnalyticsResponseFieldHasMore)
+}
+
+func (s *SnapshotsAnalyticsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SnapshotsAnalyticsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SnapshotsAnalyticsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, snapshotsAnalyticsResponseNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SnapshotsAnalyticsResponse) MarshalJSON() ([]byte, error) {
+	type embed SnapshotsAnalyticsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SnapshotsAnalyticsResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	snapshotsAnalyticsResponseDataItemFieldID              = big.NewInt(1 << 0)
+	snapshotsAnalyticsResponseDataItemFieldPostID          = big.NewInt(1 << 1)
+	snapshotsAnalyticsResponseDataItemFieldSocialAccountID = big.NewInt(1 << 2)
+	snapshotsAnalyticsResponseDataItemFieldPlatform        = big.NewInt(1 << 3)
+	snapshotsAnalyticsResponseDataItemFieldCollectedAt     = big.NewInt(1 << 4)
+	snapshotsAnalyticsResponseDataItemFieldMetrics         = big.NewInt(1 << 5)
+)
+
+// snapshotsAnalyticsResponseDataItemNullableFields maps the wire names of SnapshotsAnalyticsResponseDataItem's nullable fields (required or optional) to their field bits.
+var snapshotsAnalyticsResponseDataItemNullableFields = map[string]*big.Int{
+	"metrics": snapshotsAnalyticsResponseDataItemFieldMetrics,
+}
+
+type SnapshotsAnalyticsResponseDataItem struct {
+	ID              string    `json:"id" url:"id"`
+	PostID          string    `json:"postId" url:"postId"`
+	SocialAccountID string    `json:"socialAccountId" url:"socialAccountId"`
+	Platform        string    `json:"platform" url:"platform"`
+	CollectedAt     time.Time `json:"collectedAt" url:"collectedAt"`
+	Metrics         any       `json:"metrics,omitempty" url:"metrics,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetPostID() string {
+	if s == nil {
+		return ""
+	}
+	return s.PostID
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetSocialAccountID() string {
+	if s == nil {
+		return ""
+	}
+	return s.SocialAccountID
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetPlatform() string {
+	if s == nil {
+		return ""
+	}
+	return s.Platform
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetCollectedAt() time.Time {
+	if s == nil {
+		return time.Time{}
+	}
+	return s.CollectedAt
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetMetrics() any {
+	if s == nil {
+		return nil
+	}
+	return s.Metrics
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) require(field *big.Int) {
+	next := new(big.Int)
+	if s.explicitFields != nil {
+		next.Set(s.explicitFields)
+	}
+	next.Or(next, field)
+	s.explicitFields = next
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponseDataItem) SetID(id string) {
+	s.ID = id
+	s.require(snapshotsAnalyticsResponseDataItemFieldID)
+}
+
+// SetPostID sets the PostID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponseDataItem) SetPostID(postID string) {
+	s.PostID = postID
+	s.require(snapshotsAnalyticsResponseDataItemFieldPostID)
+}
+
+// SetSocialAccountID sets the SocialAccountID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponseDataItem) SetSocialAccountID(socialAccountID string) {
+	s.SocialAccountID = socialAccountID
+	s.require(snapshotsAnalyticsResponseDataItemFieldSocialAccountID)
+}
+
+// SetPlatform sets the Platform field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponseDataItem) SetPlatform(platform string) {
+	s.Platform = platform
+	s.require(snapshotsAnalyticsResponseDataItemFieldPlatform)
+}
+
+// SetCollectedAt sets the CollectedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponseDataItem) SetCollectedAt(collectedAt time.Time) {
+	s.CollectedAt = collectedAt
+	s.require(snapshotsAnalyticsResponseDataItemFieldCollectedAt)
+}
+
+// SetMetrics sets the Metrics field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SnapshotsAnalyticsResponseDataItem) SetMetrics(metrics any) {
+	s.Metrics = metrics
+	s.require(snapshotsAnalyticsResponseDataItemFieldMetrics)
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) UnmarshalJSON(data []byte) error {
+	type embed SnapshotsAnalyticsResponseDataItem
+	var unmarshaler = struct {
+		embed
+		CollectedAt *internal.DateTime `json:"collectedAt"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = SnapshotsAnalyticsResponseDataItem(unmarshaler.embed)
+	s.CollectedAt = unmarshaler.CollectedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	presentFields, err := internal.ExplicitFieldsFromJSON(data, snapshotsAnalyticsResponseDataItemNullableFields)
+	if err != nil {
+		return err
+	}
+	if presentFields != nil {
+		s.require(presentFields)
+	}
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) MarshalJSON() ([]byte, error) {
+	type embed SnapshotsAnalyticsResponseDataItem
+	var marshaler = struct {
+		embed
+		CollectedAt *internal.DateTime `json:"collectedAt"`
+	}{
+		embed:       embed(*s),
+		CollectedAt: internal.NewDateTime(s.CollectedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SnapshotsAnalyticsResponseDataItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 // Metric to rank by

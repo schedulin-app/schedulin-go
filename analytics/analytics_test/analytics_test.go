@@ -157,3 +157,27 @@ func TestAnalyticsTopPostsWithWireMock(
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestAnalyticsTopPostsWithWireMock", "GET", "/v0/analytics/top-posts", map[string]interface{}{"from": "from", "to": "to"}, 1)
 }
+
+func TestAnalyticsSnapshotsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-value"),
+	)
+	request := &schedulin.SnapshotsAnalyticsRequest{}
+	_, invocationErr := client.Analytics.Snapshots(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAnalyticsSnapshotsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAnalyticsSnapshotsWithWireMock", "GET", "/v0/analytics/snapshots", nil, 1)
+}
