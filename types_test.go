@@ -11879,6 +11879,20 @@ func TestEnumOauthScope(t *testing.T) {
 		assert.Equal(t, OauthScope("analytics:read"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_comments_read", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewOauthScopeFromString("comments:read")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, OauthScope("comments:read"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_comments_write", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewOauthScopeFromString("comments:write")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, OauthScope("comments:write"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_org_read", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewOauthScopeFromString("org:read")

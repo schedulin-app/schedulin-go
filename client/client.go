@@ -5,6 +5,7 @@ package client
 import (
 	ai "github.com/schedulin-app/schedulin-go/ai"
 	analytics "github.com/schedulin-app/schedulin-go/analytics"
+	comments "github.com/schedulin-app/schedulin-go/comments"
 	core "github.com/schedulin-app/schedulin-go/core"
 	ideas "github.com/schedulin-app/schedulin-go/ideas"
 	internal "github.com/schedulin-app/schedulin-go/internal"
@@ -35,6 +36,7 @@ type Client struct {
 	Ideas          *ideas.Client
 	Workspace      *workspace.Client
 	Analytics      *analytics.Client
+	Comments       *comments.Client
 
 	options *core.RequestOptions
 	baseURL string
@@ -57,6 +59,7 @@ func NewClient(opts ...option.RequestOption) *Client {
 		Ideas:          ideas.NewClient(options),
 		Workspace:      workspace.NewClient(options),
 		Analytics:      analytics.NewClient(options),
+		Comments:       comments.NewClient(options),
 		options:        options,
 		baseURL:        options.BaseURL,
 		caller: internal.NewCaller(

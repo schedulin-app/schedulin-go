@@ -5002,3 +5002,513 @@ client.Analytics.Snapshots(
 </dl>
 </details>
 
+## Comments
+<details><summary><code>client.Comments.List() -> *schedulin.ListCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Comments on the workspace's Facebook, Instagram, Threads and YouTube accounts, the same ones the Community inbox shows. Newest first (by when Schedulin received them); page with `nextCursor` while `hasMore`. Use `needsReply=true` for comments still waiting on a reply, and `since` to fetch only what arrived after your last check. Deleted comments are left out. Each comment's `actions` says what its platform supports.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.ListCommentsRequest{}
+client.Comments.List(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**socialAccountIDs:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platforms:** `*schedulin.ListCommentsRequestPlatformsItem` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**postID:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**needsReply:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**unread:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triageStatus:** `*schedulin.ListCommentsRequestTriageStatus` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**since:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Comments.Retrieve(ID) -> *schedulin.RetrieveCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.RetrieveCommentsRequest{
+    ID: "id",
+}
+client.Comments.Retrieve(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Comments.Delete(ID, request) -> *schedulin.DeleteCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the comment on the platform. Supported on Facebook and Instagram; on Threads, hide it instead. Returns the comment with `status: REMOVED`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.DeleteCommentsRequest{
+    ID: "id",
+}
+client.Comments.Delete(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Comments.Update(ID, request) -> *schedulin.UpdateCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the comment in Schedulin's inbox only; nothing changes on the platform. Set `triageStatus: DONE` once a comment is handled so it drops out of your team's open queue.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.UpdateCommentsRequest{
+    ID: "id",
+}
+client.Comments.Update(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**read:** `*bool` — Mark the comment read or unread
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**triageStatus:** `*schedulin.UpdateCommentsRequestTriageStatus` — Set the comment's inbox status, e.g. DONE once handled
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Comments.Reply(ID, request) -> *schedulin.ReplyCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Posts a public reply from the connected account and returns it. Supported on Facebook, Instagram, Threads and YouTube. On YouTube a reply to a reply goes to the top-level comment's thread.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.ReplyCommentsRequest{
+    ID: "id",
+    Message: "message",
+}
+client.Comments.Reply(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**message:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Comments.Like(ID, request) -> *schedulin.LikeCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Likes the comment as the connected account, or removes the like with `liked: false`. Facebook only: Instagram, Threads and YouTube don't let apps like comments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.LikeCommentsRequest{
+    ID: "id",
+}
+client.Comments.Like(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**liked:** `*bool` — `false` removes the like. Defaults to `true`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Comments.Hide(ID, request) -> *schedulin.HideCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Hides the comment from everyone except its author, or unhides it with `hidden: false`. Supported on Facebook, Instagram and Threads.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &schedulin.HideCommentsRequest{
+    ID: "id",
+}
+client.Comments.Hide(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**hidden:** `*bool` — `false` unhides the comment. Defaults to `true`.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+

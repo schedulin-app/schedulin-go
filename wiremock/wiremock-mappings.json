@@ -2416,9 +2416,257 @@
         }
       },
       "postServeActions": []
+    },
+    {
+      "id": "ff9d0889-9f45-435f-b236-19c5bbb5608e",
+      "name": "List comments - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments",
+        "method": "GET",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"platform\": \"platform\",\n      \"socialAccountId\": \"socialAccountId\",\n      \"postId\": \"postId\",\n      \"externalPostId\": \"externalPostId\",\n      \"externalCommentId\": \"externalCommentId\",\n      \"parentExternalCommentId\": \"parentExternalCommentId\",\n      \"message\": \"message\",\n      \"authorName\": \"authorName\",\n      \"authorExternalUserId\": \"authorExternalUserId\",\n      \"isFromAccount\": true,\n      \"needsReply\": true,\n      \"isHidden\": true,\n      \"isLiked\": true,\n      \"isRead\": true,\n      \"status\": \"ACTIVE\",\n      \"triageStatus\": \"OPEN\",\n      \"postedAt\": \"2024-01-15T09:30:00Z\",\n      \"receivedAt\": \"2024-01-15T09:30:00Z\",\n      \"actions\": {\n        \"reply\": true,\n        \"like\": true,\n        \"hide\": true,\n        \"delete\": true\n      }\n    }\n  ],\n  \"nextCursor\": \"nextCursor\",\n  \"hasMore\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ff9d0889-9f45-435f-b236-19c5bbb5608e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "09ea03a1-30aa-4cc4-a52f-e38b4e0ce228",
+      "name": "Get a comment - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments/{id}",
+        "method": "GET",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"platform\": \"platform\",\n  \"socialAccountId\": \"socialAccountId\",\n  \"postId\": \"postId\",\n  \"externalPostId\": \"externalPostId\",\n  \"externalCommentId\": \"externalCommentId\",\n  \"parentExternalCommentId\": \"parentExternalCommentId\",\n  \"message\": \"message\",\n  \"authorName\": \"authorName\",\n  \"authorExternalUserId\": \"authorExternalUserId\",\n  \"isFromAccount\": true,\n  \"needsReply\": true,\n  \"isHidden\": true,\n  \"isLiked\": true,\n  \"isRead\": true,\n  \"status\": \"ACTIVE\",\n  \"triageStatus\": \"OPEN\",\n  \"postedAt\": \"2024-01-15T09:30:00Z\",\n  \"receivedAt\": \"2024-01-15T09:30:00Z\",\n  \"actions\": {\n    \"reply\": true,\n    \"like\": true,\n    \"hide\": true,\n    \"delete\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "09ea03a1-30aa-4cc4-a52f-e38b4e0ce228",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a3125752-898a-4e92-8859-dbda01129a09",
+      "name": "Delete a comment - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments/{id}",
+        "method": "DELETE",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"platform\": \"platform\",\n  \"socialAccountId\": \"socialAccountId\",\n  \"postId\": \"postId\",\n  \"externalPostId\": \"externalPostId\",\n  \"externalCommentId\": \"externalCommentId\",\n  \"parentExternalCommentId\": \"parentExternalCommentId\",\n  \"message\": \"message\",\n  \"authorName\": \"authorName\",\n  \"authorExternalUserId\": \"authorExternalUserId\",\n  \"isFromAccount\": true,\n  \"needsReply\": true,\n  \"isHidden\": true,\n  \"isLiked\": true,\n  \"isRead\": true,\n  \"status\": \"ACTIVE\",\n  \"triageStatus\": \"OPEN\",\n  \"postedAt\": \"2024-01-15T09:30:00Z\",\n  \"receivedAt\": \"2024-01-15T09:30:00Z\",\n  \"actions\": {\n    \"reply\": true,\n    \"like\": true,\n    \"hide\": true,\n    \"delete\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a3125752-898a-4e92-8859-dbda01129a09",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f266c24e-e68c-4033-9ca4-17bbdcc46f60",
+      "name": "Mark a comment read or set its inbox status - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments/{id}",
+        "method": "PATCH",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"platform\": \"platform\",\n  \"socialAccountId\": \"socialAccountId\",\n  \"postId\": \"postId\",\n  \"externalPostId\": \"externalPostId\",\n  \"externalCommentId\": \"externalCommentId\",\n  \"parentExternalCommentId\": \"parentExternalCommentId\",\n  \"message\": \"message\",\n  \"authorName\": \"authorName\",\n  \"authorExternalUserId\": \"authorExternalUserId\",\n  \"isFromAccount\": true,\n  \"needsReply\": true,\n  \"isHidden\": true,\n  \"isLiked\": true,\n  \"isRead\": true,\n  \"status\": \"ACTIVE\",\n  \"triageStatus\": \"OPEN\",\n  \"postedAt\": \"2024-01-15T09:30:00Z\",\n  \"receivedAt\": \"2024-01-15T09:30:00Z\",\n  \"actions\": {\n    \"reply\": true,\n    \"like\": true,\n    \"hide\": true,\n    \"delete\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f266c24e-e68c-4033-9ca4-17bbdcc46f60",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "bfe54783-cfa3-4dbd-8ef8-90b89dedaab8",
+      "name": "Reply to a comment - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments/{id}/replies",
+        "method": "POST",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"platform\": \"platform\",\n  \"socialAccountId\": \"socialAccountId\",\n  \"postId\": \"postId\",\n  \"externalPostId\": \"externalPostId\",\n  \"externalCommentId\": \"externalCommentId\",\n  \"parentExternalCommentId\": \"parentExternalCommentId\",\n  \"message\": \"message\",\n  \"authorName\": \"authorName\",\n  \"authorExternalUserId\": \"authorExternalUserId\",\n  \"isFromAccount\": true,\n  \"needsReply\": true,\n  \"isHidden\": true,\n  \"isLiked\": true,\n  \"isRead\": true,\n  \"status\": \"ACTIVE\",\n  \"triageStatus\": \"OPEN\",\n  \"postedAt\": \"2024-01-15T09:30:00Z\",\n  \"receivedAt\": \"2024-01-15T09:30:00Z\",\n  \"actions\": {\n    \"reply\": true,\n    \"like\": true,\n    \"hide\": true,\n    \"delete\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bfe54783-cfa3-4dbd-8ef8-90b89dedaab8",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "7e11f39a-4067-4221-8852-343c9154fa7e",
+      "name": "Like or unlike a comment - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments/{id}/like",
+        "method": "POST",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"platform\": \"platform\",\n  \"socialAccountId\": \"socialAccountId\",\n  \"postId\": \"postId\",\n  \"externalPostId\": \"externalPostId\",\n  \"externalCommentId\": \"externalCommentId\",\n  \"parentExternalCommentId\": \"parentExternalCommentId\",\n  \"message\": \"message\",\n  \"authorName\": \"authorName\",\n  \"authorExternalUserId\": \"authorExternalUserId\",\n  \"isFromAccount\": true,\n  \"needsReply\": true,\n  \"isHidden\": true,\n  \"isLiked\": true,\n  \"isRead\": true,\n  \"status\": \"ACTIVE\",\n  \"triageStatus\": \"OPEN\",\n  \"postedAt\": \"2024-01-15T09:30:00Z\",\n  \"receivedAt\": \"2024-01-15T09:30:00Z\",\n  \"actions\": {\n    \"reply\": true,\n    \"like\": true,\n    \"hide\": true,\n    \"delete\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7e11f39a-4067-4221-8852-343c9154fa7e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a2d5435c-31f8-4853-96a0-06e23bdf5796",
+      "name": "Hide or unhide a comment - default",
+      "request": {
+        "urlPathTemplate": "/v0/comments/{id}/hide",
+        "method": "POST",
+        "headers": {
+          "x-api-key": {
+            "matches": ".+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"platform\": \"platform\",\n  \"socialAccountId\": \"socialAccountId\",\n  \"postId\": \"postId\",\n  \"externalPostId\": \"externalPostId\",\n  \"externalCommentId\": \"externalCommentId\",\n  \"parentExternalCommentId\": \"parentExternalCommentId\",\n  \"message\": \"message\",\n  \"authorName\": \"authorName\",\n  \"authorExternalUserId\": \"authorExternalUserId\",\n  \"isFromAccount\": true,\n  \"needsReply\": true,\n  \"isHidden\": true,\n  \"isLiked\": true,\n  \"isRead\": true,\n  \"status\": \"ACTIVE\",\n  \"triageStatus\": \"OPEN\",\n  \"postedAt\": \"2024-01-15T09:30:00Z\",\n  \"receivedAt\": \"2024-01-15T09:30:00Z\",\n  \"actions\": {\n    \"reply\": true,\n    \"like\": true,\n    \"hide\": true,\n    \"delete\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a2d5435c-31f8-4853-96a0-06e23bdf5796",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
     }
   ],
   "meta": {
-    "total": 70
+    "total": 77
   }
 }

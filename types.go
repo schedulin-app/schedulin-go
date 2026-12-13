@@ -847,6 +847,10 @@ const (
 	OauthScopeMediaWrite OauthScope = "media:write"
 	// View analytics data
 	OauthScopeAnalyticsRead OauthScope = "analytics:read"
+	// View comments on your posts
+	OauthScopeCommentsRead OauthScope = "comments:read"
+	// Reply to, like, hide, and delete comments
+	OauthScopeCommentsWrite OauthScope = "comments:write"
 	// View organization details
 	OauthScopeOrgRead OauthScope = "org:read"
 	// View AI generation jobs and available voices
@@ -881,6 +885,10 @@ func NewOauthScopeFromString(s string) (OauthScope, error) {
 		return OauthScopeMediaWrite, nil
 	case "analytics:read":
 		return OauthScopeAnalyticsRead, nil
+	case "comments:read":
+		return OauthScopeCommentsRead, nil
+	case "comments:write":
+		return OauthScopeCommentsWrite, nil
 	case "org:read":
 		return OauthScopeOrgRead, nil
 	case "ai:read":
