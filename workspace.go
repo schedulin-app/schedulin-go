@@ -390,7 +390,7 @@ var retrieveWorkspaceResponseLimitsChannelsNullableFields = map[string]*big.Int{
 }
 
 type RetrieveWorkspaceResponseLimitsChannels struct {
-	// Connected channels counting toward the limit
+	// Connected channels counting toward the limit, across every workspace on the same subscription
 	Used int `json:"used" url:"used"`
 	// Channel limit of the plan; null means unlimited or no plan
 	Limit *int `json:"limit,omitempty" url:"limit,omitempty"`
